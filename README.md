@@ -1,75 +1,11 @@
-# Nuxt Minimal Starter
+# Dareia Coffee x Thai Food: revamped site (Nuxt 3 + Tailwind)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+    npm install && npm run dev
 
-## Setup
-
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Where to edit
+- Menu data:       app/composables/useMenu.js  (photos: public/menu/<image>.webp, missing photos show a placeholder)
+- Best-seller ring: app/components/BestsellerRing.vue  (`picks` list)
+- Weekly rotation:  app/components/TodayPick.vue       (`week` list)
+- Passport:         app/components/Passport.vue        (GOAL, REWARD, secret WORDS)
+- Colours:          tailwind.config.js (chili red, paper white, leaf green)
+- WhatsApp number:  app/composables/useCart.js

@@ -1,86 +1,30 @@
 <template>
-  <div
-    class="group relative overflow-hidden rounded-xl border border-gold/20 bg-charcoal shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-  >
-    <!-- IMAGE -->
-    <div class="relative h-36 w-full overflow-hidden bg-charcoal">
-      <img
-        :src="imageSrc"
-        :alt="item.name"
-        loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-      />
-
-      <!-- gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-transparent"></div>
-
-      <!-- badges -->
-      <div class="absolute top-2 left-2 flex gap-2">
-        <span
-          v-if="item.popular"
-          class="bg-gold text-charcoal text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
-        >
-          Popular
-        </span>
-
-        <span
-          v-if="item.spicy"
-          class="bg-red-600/90 text-white text-[10px] px-2 py-0.5 rounded-full"
-        >
-          🌶 Spicy
-        </span>
+  <article class="group relative flex flex-col overflow-hidden rounded-[28px] bg-white border border-ink/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(211,32,42,.5)]">
+    <div class="relative aspect-[4/3] m-2 overflow-hidden rounded-[22px] ph">
+      <img v-if="item.image && !failed" :src="imageSrc" :alt="item.name" loading="lazy" @error="failed = true"
+        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+      <div v-else class="grid h-full place-items-center text-5xl opacity-70">{{ emoji }}</div>
+      <div class="absolute top-2 left-2 flex gap-1.5">
+        <span v-if="item.popular" class="rounded-full bg-leaf px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Popular</span>
+        <span v-if="item.spicy" class="rounded-full bg-chili px-2.5 py-0.5 text-[10px] font-bold text-white">🌶 Spicy</span>
       </div>
     </div>
-
-    <!-- CONTENT -->
-    <div class="p-4 flex flex-col gap-2">
-      <h3 class="text-cream font-semibold text-sm leading-snug">
-        {{ item.name }}
-      </h3>
-
-      <p class="text-cream/50 text-xs line-clamp-2">
-        {{ item.desc }}
-      </p>
-
-      <!-- PRICE + BUTTON -->
-      <div class="flex items-center justify-between mt-2">
-        <div class="flex flex-col">
-          <span class="text-gold font-display text-lg">
-            RM{{ item.price.toFixed(2) }}
-          </span>
-
-          <span
-            v-if="item.altPrice"
-            class="text-cream/40 text-[10px]"
-          >
-            / RM{{ item.altPrice.toFixed(2) }}
-          </span>
-        </div>
-
-        <button
-          @click="$emit('add', { id: item.id, name: item.name, price: item.price })"
-          class="flex items-center gap-1 px-3 py-1.5 text-xs border border-gold/40 text-gold hover:bg-gold hover:text-charcoal transition-all duration-200 active:scale-95"
-        >
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              d="M12 5v14m7-7H5"/>
-          </svg>
-          Add
-        </button>
+    <div class="flex flex-1 flex-col px-4 pb-4 pt-1">
+      <h3 class="font-display text-lg font-semibold leading-snug">{{ item.name }}</h3>
+      <p class="mt-1 flex-1 text-sm text-ink/60 leading-snug">{{ item.desc }}</p>
+      <div class="mt-4 flex items-center justify-between">
+        <p class="font-semibold text-chili">RM{{ item.price.toFixed(2) }}<span v-if="item.altPrice" class="text-xs text-ink/40"> / {{ item.altPrice.toFixed(2) }}</span></p>
+        <button class="grid h-9 w-9 place-items-center rounded-full bg-ink text-paper text-xl leading-none transition hover:bg-chili active:scale-90"
+          aria-label="Add to order" @click="$emit('add', { id: item.id, name: item.name, price: item.price })">+</button>
       </div>
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup>
-const props = defineProps({
-  item: { type: Object, required: true },
-})
-
+const props = defineProps({ item: { type: Object, required: true } })
 defineEmits(['add'])
-
-const imageSrc = computed(() => {
-  // uses /public/menu/1.png, 2.png, etc.
-  return `/menu/${props.item.image}.webp`
-})
+const failed = ref(false)
+const imageSrc = computed(() => `/menu/${props.item.image}.webp`)
+const emoji = computed(() => ({ thai: '🍜', western: '🍝', drinks: '☕', snacks: '🍟' }[props.item.category] || '🍽️'))
 </script>

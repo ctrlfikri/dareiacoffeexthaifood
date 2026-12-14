@@ -1,12 +1,12 @@
 <template>
-  <main class="pt-20 min-h-screen bg-charcoal">
+  <main class="pt-20 min-h-screen bg-paper">
     <!-- Page Hero -->
     <div class="page-hero">
       <div class="ornamental-line text-xs mb-4 justify-center max-w-xs mx-auto">
-        <span class="tracking-[0.4em] text-gold/50 text-xs">RESERVATIONS</span>
+        <span class="tracking-[0.4em] text-chili/50 text-xs">RESERVATIONS</span>
       </div>
       <h1 class="section-title text-3xl sm:text-5xl mb-3">Book With Us</h1>
-      <p class="text-cream/50 font-sans text-sm max-w-sm mx-auto">
+      <p class="text-ink/50 font-sans text-sm max-w-sm mx-auto">
         Events, dine-ins, catering & delivery — we've got you covered.
       </p>
     </div>
@@ -21,8 +21,8 @@
           :class="[
             'flex flex-col items-center gap-2 px-3 py-5 border transition-all duration-200 text-center',
             activeType === type.key
-              ? 'border-gold bg-gold/10 text-gold'
-              : 'border-gold/20 text-cream/60 hover:border-gold/50 hover:text-cream',
+              ? 'border-chili bg-chili/10 text-chili'
+              : 'border-chili/20 text-ink/60 hover:border-chili/50 hover:text-ink',
           ]"
           @click="setType(type.key)"
         >
@@ -33,11 +33,11 @@
       </div>
 
       <!-- ── Form Card ─────────────────────────────────── -->
-      <div class="bg-charcoal-light border border-gold/20 p-6 sm:p-10">
+      <div class="bg-white border border-chili/20 p-6 sm:p-10">
         <h2 class="section-title text-xl sm:text-2xl mb-1">
           {{ currentType.icon }} {{ currentType.label }}
         </h2>
-        <p class="text-cream/50 font-sans text-sm mb-8">{{ currentType.desc }}</p>
+        <p class="text-ink/50 font-sans text-sm mb-8">{{ currentType.desc }}</p>
 
         <div class="gold-divider mb-8" />
 
@@ -168,7 +168,7 @@
 
         <!-- ══ IN-HOUSE DELIVERY FORM ══ -->
         <form v-else-if="activeType === 'delivery'" class="space-y-5" @submit.prevent="submitForm">
-          <div class="bg-gold/10 border border-gold/30 p-4 text-sm text-gold/80 font-sans mb-2">
+          <div class="bg-chili/10 border border-chili/30 p-4 text-sm text-chili/80 font-sans mb-2">
             🛵 In-house delivery available within Penang Island. Contact us to confirm coverage area & delivery time.
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -199,11 +199,11 @@
 
       <!-- ── Contact Alt ────────────────────────────── -->
       <div class="mt-8 text-center">
-        <p class="text-cream/40 font-sans text-sm mb-3">Prefer to reach us directly?</p>
+        <p class="text-ink/40 font-sans text-sm mb-3">Prefer to reach us directly?</p>
         <a
           :href="`https://wa.me/60198808724`"
           target="_blank"
-          class="inline-flex items-center gap-2 text-gold font-sans text-sm hover:text-gold-light transition-colors"
+          class="inline-flex items-center gap-2 text-chili font-sans text-sm hover:text-leaf transition-colors"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>

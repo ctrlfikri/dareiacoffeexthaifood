@@ -1,17 +1,17 @@
 <template>
-  <main class="pt-20 min-h-screen bg-charcoal">
+  <main class="pt-20 min-h-screen bg-paper">
 
     <!-- ───────── HERO ───────── -->
     <section class="text-center px-4 pb-16">
       <div class="ornamental-line text-xs mb-4 justify-center max-w-xs mx-auto">
-        <span class="tracking-[0.4em] text-gold/50 text-xs uppercase">Our Story</span>
+        <span class="tracking-[0.4em] text-chili/50 text-xs uppercase">Our Story</span>
       </div>
 
-      <h1 class="font-display text-4xl sm:text-6xl text-cream tracking-wider">
+      <h1 class="font-display text-4xl sm:text-6xl text-ink tracking-wider">
         About Dareia
       </h1>
 
-      <p class="text-cream/50 font-sans text-sm max-w-lg mx-auto mt-4 leading-relaxed">
+      <p class="text-ink/50 font-sans text-sm max-w-lg mx-auto mt-4 leading-relaxed">
         Where Thai passion meets Penang warmth — every dish tells a story.
       </p>
     </section>
@@ -23,7 +23,7 @@
         <!-- Visual -->
         <div class="relative">
 
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-xl border border-gold/20 bg-gradient-to-br from-primary-dark via-charcoal to-charcoal flex items-center justify-center">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-xl border border-chili/20 bg-gradient-to-br from-wok via-paper to-paper flex items-center justify-center">
 
             <img
               src="/store.jpg"
@@ -34,20 +34,20 @@
           </div>
 
           <!-- Badge -->
-          <div class="absolute -bottom-6 -right-6 bg-primary border border-gold/40 px-6 py-5 text-center shadow-xl">
-            <div class="font-display text-gold text-3xl">100%</div>
-            <div class="text-cream/60 text-xs tracking-widest uppercase">Authentic Thai</div>
+          <div class="absolute -bottom-6 -right-6 bg-chili border border-chili/40 px-6 py-5 text-center shadow-xl">
+            <div class="font-display text-white/80 text-3xl">100%</div>
+            <div class="text-white/60 text-xs tracking-widest uppercase">Authentic Thai</div>
           </div>
 
         </div>
 
         <!-- Text -->
         <div>
-          <h2 class="font-display text-2xl sm:text-3xl text-gold mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl text-white/80 mb-6">
             Our Story
           </h2>
 
-          <div class="space-y-4 text-cream/70 text-sm leading-relaxed font-sans">
+          <div class="space-y-4 text-ink/70 text-sm leading-relaxed font-sans">
             <p>
               Dareia Coffee x Thai Food was born from a simple belief: great food creates connection.
               Located in Farlim, Air Itam, we built a space where comfort meets culture.
@@ -68,9 +68,9 @@
     </section>
 
     <!-- ───────── VALUES ───────── -->
-    <section class="py-16 px-4 bg-charcoal-light">
+    <section class="py-16 px-4 bg-white">
       <div class="max-w-5xl mx-auto text-center mb-10">
-        <h2 class="font-display text-2xl sm:text-3xl text-cream">
+        <h2 class="font-display text-2xl sm:text-3xl text-ink">
           What We Stand For
         </h2>
       </div>
@@ -80,13 +80,13 @@
         <div
           v-for="val in values"
           :key="val.title"
-          class="p-6 border border-gold/20 bg-charcoal hover:border-gold/50 transition-all rounded-lg"
+          class="p-6 border border-chili/20 bg-paper hover:border-chili/50 transition-all rounded-lg"
         >
           <div class="text-3xl mb-3">{{ val.icon }}</div>
-          <h3 class="font-display text-gold text-lg mb-2">
+          <h3 class="font-display text-chili text-lg mb-2">
             {{ val.title }}
           </h3>
-          <p class="text-cream/60 text-sm leading-relaxed">
+          <p class="text-ink/60 text-sm leading-relaxed">
             {{ val.desc }}
           </p>
         </div>
@@ -97,10 +97,10 @@
     <!-- ───────── FOOD GRID ───────── -->
     <section class="py-16 px-4">
       <div class="max-w-5xl mx-auto text-center mb-10">
-        <h2 class="font-display text-2xl sm:text-3xl text-cream">
+        <h2 class="font-display text-2xl sm:text-3xl text-ink">
           What We Serve
         </h2>
-        <p class="text-cream/50 text-sm mt-2">
+        <p class="text-ink/50 text-sm mt-2">
           Thai • Western • Coffee • Comfort Food
         </p>
       </div>
@@ -110,46 +110,46 @@
         <div
           v-for="cat in foodCategories"
           :key="cat.name"
-          class="p-5 border border-gold/15 hover:border-gold/40 transition rounded-lg text-center bg-charcoal"
+          class="p-5 border border-chili/15 hover:border-chili/40 transition rounded-lg text-center bg-paper"
         >
           <div class="text-3xl mb-3">{{ cat.icon }}</div>
-          <p class="text-cream font-semibold text-sm">{{ cat.name }}</p>
-          <p class="text-cream/40 text-xs mt-1">{{ cat.examples }}</p>
+          <p class="text-ink font-semibold text-sm">{{ cat.name }}</p>
+          <p class="text-ink/40 text-xs mt-1">{{ cat.examples }}</p>
         </div>
 
       </div>
     </section>
 
     <!-- ───────── LOCATION ───────── -->
-    <section class="py-16 px-4 bg-charcoal-light">
+    <section class="py-16 px-4 bg-white">
       <div class="max-w-4xl mx-auto text-center">
 
-        <h2 class="font-display text-2xl sm:text-3xl text-cream mb-10">
+        <h2 class="font-display text-2xl sm:text-3xl text-ink mb-10">
           Come Find Us
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
-          <div class="border border-gold/20 p-6 rounded-lg bg-charcoal">
+          <div class="border border-chili/20 p-6 rounded-lg bg-paper">
             <div class="text-2xl mb-2">📍</div>
-            <p class="text-cream font-semibold text-sm">Location</p>
-            <p class="text-cream/60 text-xs mt-2">
+            <p class="text-ink font-semibold text-sm">Location</p>
+            <p class="text-ink/60 text-xs mt-2">
               Farlim, Air Itam, Penang
             </p>
           </div>
 
-          <div class="border border-gold/20 p-6 rounded-lg bg-charcoal">
+          <div class="border border-chili/20 p-6 rounded-lg bg-paper">
             <div class="text-2xl mb-2">🕐</div>
-            <p class="text-cream font-semibold text-sm">Hours</p>
-            <p class="text-cream/60 text-xs mt-2">
+            <p class="text-ink font-semibold text-sm">Hours</p>
+            <p class="text-ink/60 text-xs mt-2">
               11:00 AM – 10:00 PM<br>Daily
             </p>
           </div>
 
-          <div class="border border-gold/20 p-6 rounded-lg bg-charcoal">
+          <div class="border border-chili/20 p-6 rounded-lg bg-paper">
             <div class="text-2xl mb-2">📞</div>
-            <p class="text-cream font-semibold text-sm">Contact</p>
-            <p class="text-cream/60 text-xs mt-2">
+            <p class="text-ink font-semibold text-sm">Contact</p>
+            <p class="text-ink/60 text-xs mt-2">
               WhatsApp / Socials
             </p>
           </div>
@@ -160,13 +160,13 @@
     </section>
 
     <!-- ───────── SOCIAL ───────── -->
-    <section class="py-14 px-4 bg-primary text-center">
+    <section class="py-14 px-4 bg-chili text-center">
 
-      <h2 class="font-display text-2xl text-cream mb-3">
+      <h2 class="font-display text-2xl text-white mb-3">
         Follow Our Journey
       </h2>
 
-      <p class="text-cream/60 text-sm mb-6">
+      <p class="text-white/60 text-sm mb-6">
         Behind the scenes, new dishes & daily life at Dareia
       </p>
 
@@ -176,14 +176,14 @@
           :key="social.name"
           :href="social.url"
           target="_blank"
-          class="text-cream/60 hover:text-gold transition flex flex-col items-center gap-2"
+          class="text-white/60 hover:text-white transition flex flex-col items-center gap-2"
         >
           <span class="text-2xl">{{ social.icon }}</span>
           <span class="text-xs">{{ social.name }}</span>
         </a>
       </div>
 
-      <p class="text-cream/30 text-xs mt-6 tracking-widest">
+      <p class="text-ink/30 text-xs mt-6 tracking-widest">
         @dareiacoffeexthaifood
       </p>
 

@@ -18,6 +18,7 @@ export default defineNuxtConfig({
       title: 'Dareia Coffee x Thai Food — Penang',
       meta: [
         { charset: 'utf-8' },
+        { name: 'theme-color', content: '#D3202A' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
@@ -29,7 +30,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Sarabun:wght@300;400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Sarabun:wght@300;400;500;600;700&display=swap',
         },
       ],
     },

@@ -1,86 +1,31 @@
 <template>
-  <header
-    :class="[
-      'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-      scrolled ? 'bg-charcoal/95 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent',
-    ]"
-  >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Logo -->
-    <NuxtLink to="/" class="flex flex-col leading-none">
-      <img
-        src="/logo.webp"
-        alt="Dareia"
-        class="h-6 md:h-8 w-auto object-contain mb-1"
-      />
-    </NuxtLink>
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300" :class="scrolled ? 'py-2' : 'py-4'">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6">
+      <div class="flex items-center justify-between rounded-full border px-4 sm:px-6 py-2.5 backdrop-blur-xl transition-all"
+        :class="scrolled ? 'bg-paper/85 border-ink/10 shadow-[0_10px_40px_-18px_rgba(110,11,18,.45)]' : 'bg-paper/40 border-transparent'">
+        <NuxtLink to="/" class="flex items-center gap-2" @click="open = false">
+          <CurryLeaf class="w-6 h-6 text-leaf -rotate-12" />
+          <span class="font-display text-xl font-semibold tracking-tight">Dareia<span class="text-chili">.</span></span>
+        </NuxtLink>
 
-        <!-- Desktop Nav -->
         <nav class="hidden md:flex items-center gap-8">
-          <NuxtLink to="/" class="nav-link" active-class="active">Home</NuxtLink>
-          <NuxtLink to="/menu" class="nav-link" active-class="active">Menu</NuxtLink>
-          <NuxtLink to="/booking" class="nav-link" active-class="active">Booking</NuxtLink>
-          <NuxtLink to="/about" class="nav-link" active-class="active">About</NuxtLink>
+          <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link">{{ l.label }}</NuxtLink>
         </nav>
 
-        <!-- Right: Cart + Order CTA -->
-        <div class="flex items-center gap-4">
-          <!-- Cart Button -->
-          <button
-            class="relative p-2 text-cream/70 hover:text-gold transition-colors"
-            aria-label="Open cart"
-            @click="openCart"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-              />
-            </svg>
-            <span v-if="itemCount > 0" class="cart-dot">{{ itemCount }}</span>
+        <div class="flex items-center gap-2">
+          <button class="relative btn-primary !py-2 !px-4 text-xs" @click="openCart" aria-label="Open order">
+            Order
+            <span v-if="itemCount" class="grid place-items-center min-w-5 h-5 px-1 rounded-full bg-leaf text-white text-[11px]">{{ itemCount }}</span>
           </button>
-
-          <!-- Order CTA -->
-          <a
-            :href="`https://wa.me/${WHATSAPP_NUMBER}`"
-            target="_blank"
-            class="hidden sm:inline-flex btn-primary text-xs py-2 px-4"
-          >
-            Order Now
-          </a>
-
-          <!-- Mobile menu toggle -->
-          <button
-            class="md:hidden p-2 text-cream/70 hover:text-gold"
-            aria-label="Menu"
-            @click="mobileOpen = !mobileOpen"
-          >
-            <svg v-if="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-            <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
+          <button class="md:hidden w-10 h-10 grid place-items-center rounded-full border border-ink/15" @click="open = !open" aria-label="Menu">
+            <span class="block w-4 h-px bg-ink relative before:absolute before:w-4 before:h-px before:bg-ink before:-top-1.5 after:absolute after:w-4 after:h-px after:bg-ink after:top-1.5" />
           </button>
         </div>
       </div>
 
-      <!-- Mobile Nav -->
-      <Transition name="mobile-nav">
-        <nav
-          v-if="mobileOpen"
-          class="md:hidden py-4 border-t border-gold/20 flex flex-col gap-3"
-        >
-          <NuxtLink to="/" class="nav-link py-1" @click="mobileOpen = false">Home</NuxtLink>
-          <NuxtLink to="/menu" class="nav-link py-1" @click="mobileOpen = false">Menu</NuxtLink>
-          <NuxtLink to="/booking" class="nav-link py-1" @click="mobileOpen = false">Booking</NuxtLink>
-          <NuxtLink to="/about" class="nav-link py-1" @click="mobileOpen = false">About</NuxtLink>
-          <a
-            :href="`https://wa.me/${WHATSAPP_NUMBER}`"
-            target="_blank"
-            class="btn-primary text-center mt-2"
-            @click="mobileOpen = false"
-          >Order via WhatsApp</a>
+      <Transition name="drop">
+        <nav v-if="open" class="md:hidden mt-2 rounded-3xl bg-paper/95 backdrop-blur-xl border border-ink/10 p-5 flex flex-col gap-4">
+          <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link text-base" @click="open = false">{{ l.label }}</NuxtLink>
         </nav>
       </Transition>
     </div>
@@ -88,24 +33,20 @@
 </template>
 
 <script setup>
-const { itemCount, openCart, WHATSAPP_NUMBER } = useCart()
-
+const { itemCount, openCart } = useCart()
+const open = ref(false)
 const scrolled = ref(false)
-const mobileOpen = ref(false)
-
+const links = [
+  { to: '/', label: 'Home' }, { to: '/menu', label: 'Menu' },
+  { to: '/booking', label: 'Book' }, { to: '/about', label: 'Our Story' },
+]
 onMounted(() => {
-  window.addEventListener('scroll', () => {
-    scrolled.value = window.scrollY > 50
-  })
+  const f = () => (scrolled.value = window.scrollY > 24)
+  f(); window.addEventListener('scroll', f, { passive: true })
 })
 </script>
 
 <style scoped>
-.mobile-nav-enter-active, .mobile-nav-leave-active {
-  transition: all 0.3s ease;
-}
-.mobile-nav-enter-from, .mobile-nav-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
-}
+.drop-enter-active, .drop-leave-active { transition: all .25s ease; }
+.drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-8px); }
 </style>

@@ -13,16 +13,16 @@
     <Transition name="drawer">
       <aside
         v-if="isCartOpen"
-        class="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-charcoal-light z-[70] flex flex-col"
+        class="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white z-[70] flex flex-col"
         style="border-left: 1px solid rgba(201,168,76,0.3)"
       >
         <!-- Header -->
-        <div class="flex items-center justify-between px-6 py-4 border-b border-gold/20">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-chili/20">
           <div>
-            <h2 class="font-display text-gold text-lg">Your Order</h2>
-            <p class="text-cream/50 text-xs font-sans mt-0.5">{{ itemCount }} item{{ itemCount !== 1 ? 's' : '' }}</p>
+            <h2 class="font-display text-chili text-lg">Your Order</h2>
+            <p class="text-ink/50 text-xs font-sans mt-0.5">{{ itemCount }} item{{ itemCount !== 1 ? 's' : '' }}</p>
           </div>
-          <button class="text-cream/50 hover:text-gold transition-colors" @click="closeCart">
+          <button class="text-ink/50 hover:text-chili transition-colors" @click="closeCart">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -33,32 +33,32 @@
         <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
           <div v-if="cartItems.length === 0" class="flex flex-col items-center justify-center h-full text-center">
             <div class="text-5xl mb-4">🍜</div>
-            <p class="text-cream/50 font-sans">Your cart is empty</p>
-            <p class="text-cream/30 text-sm mt-1">Add some delicious items!</p>
+            <p class="text-ink/50 font-sans">Your cart is empty</p>
+            <p class="text-ink/30 text-sm mt-1">Add some delicious items!</p>
             <button class="btn-outline mt-6 text-xs" @click="closeCart">Browse Menu</button>
           </div>
 
           <div
             v-for="item in cartItems"
             :key="item.id"
-            class="flex items-center gap-3 py-3 border-b border-gold/10"
+            class="flex items-center gap-3 py-3 border-b border-chili/10"
           >
             <div class="flex-1 min-w-0">
-              <p class="text-cream font-sans font-medium text-sm leading-tight truncate">{{ item.name }}</p>
-              <p class="text-gold text-sm mt-0.5">RM{{ item.price.toFixed(2) }}</p>
+              <p class="text-ink font-sans font-medium text-sm leading-tight truncate">{{ item.name }}</p>
+              <p class="text-chili text-sm mt-0.5">RM{{ item.price.toFixed(2) }}</p>
             </div>
             <div class="flex items-center gap-2">
               <button
-                class="w-7 h-7 flex items-center justify-center border border-gold/40 text-gold hover:bg-gold/10 transition-colors text-lg leading-none"
+                class="w-7 h-7 flex items-center justify-center border border-chili/40 text-chili hover:bg-chili/10 transition-colors text-lg leading-none"
                 @click="updateQty(item.id, item.qty - 1)"
               >−</button>
-              <span class="text-cream text-sm w-5 text-center">{{ item.qty }}</span>
+              <span class="text-ink text-sm w-5 text-center">{{ item.qty }}</span>
               <button
-                class="w-7 h-7 flex items-center justify-center border border-gold/40 text-gold hover:bg-gold/10 transition-colors text-lg leading-none"
+                class="w-7 h-7 flex items-center justify-center border border-chili/40 text-chili hover:bg-chili/10 transition-colors text-lg leading-none"
                 @click="updateQty(item.id, item.qty + 1)"
               >+</button>
               <button
-                class="w-7 h-7 flex items-center justify-center text-cream/30 hover:text-red-400 transition-colors ml-1"
+                class="w-7 h-7 flex items-center justify-center text-ink/30 hover:text-red-400 transition-colors ml-1"
                 @click="removeItem(item.id)"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +70,7 @@
         </div>
 
         <!-- Footer -->
-        <div v-if="cartItems.length > 0" class="px-6 py-4 border-t border-gold/20 space-y-4">
+        <div v-if="cartItems.length > 0" class="px-6 py-4 border-t border-chili/20 space-y-4">
           <!-- Note field -->
           <textarea
             v-model="note"
@@ -80,8 +80,8 @@
 
           <!-- Total -->
           <div class="flex justify-between items-center">
-            <span class="text-cream/70 font-sans text-sm uppercase tracking-wider">Total</span>
-            <span class="font-display text-gold text-xl">RM{{ cartTotal.toFixed(2) }}</span>
+            <span class="text-ink/70 font-sans text-sm uppercase tracking-wider">Total</span>
+            <span class="font-display text-chili text-xl">RM{{ cartTotal.toFixed(2) }}</span>
           </div>
 
           <!-- Checkout -->
@@ -97,7 +97,7 @@
           </button>
 
           <button
-            class="w-full text-cream/40 text-xs font-sans hover:text-red-400 transition-colors"
+            class="w-full text-ink/40 text-xs font-sans hover:text-red-400 transition-colors"
             @click="clearCart"
           >Clear all items</button>
         </div>

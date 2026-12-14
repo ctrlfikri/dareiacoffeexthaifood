@@ -1,274 +1,112 @@
 <template>
   <main>
-    <!-- ═══════════════════════════════════════════════
-         HERO SECTION
-    ═══════════════════════════════════════════════ -->
-<section class="w-full relative">
-  <div class="w-full h-[55vh] md:h-[65vh] lg:h-[70vh] overflow-hidden relative">
-    <HeroCarousel class="w-full h-full" :slides="heroSlides" />
-  </div>
-</section>
+    <!-- ═══ HERO ═══ -->
+    <section ref="hero" class="relative min-h-[100svh] overflow-hidden pt-28 pb-16" @pointermove="parallax">
+      <!-- watermark Thai word -->
+      <p class="pointer-events-none absolute -left-6 top-24 select-none font-display text-[26vw] font-black leading-none text-chili/[.06]">ต้มยำ</p>
+      <!-- parallax curry leaves -->
+      <CurryLeaf v-for="l in leaves" :key="l.k" class="leaf absolute text-leaf animate-sway" :style="l.style" />
 
-<section class="relative py-24 px-4 overflow-hidden">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-1.5 text-xs font-semibold backdrop-blur">
+            <i class="h-2 w-2 rounded-full" :class="open ? 'bg-leaf animate-pulse' : 'bg-chili'" />
+            {{ status }}
+          </span>
+          <h1 class="mt-6 font-display text-[19vw] font-semibold leading-[.8] tracking-tighter sm:text-[13vw] lg:text-[9.5rem]">
+            Dareia<span class="text-chili">.</span>
+          </h1>
+          <p class="mt-6 font-display text-2xl italic text-ink/80 sm:text-4xl">where <span class="text-chili">Thai fire</span> meets <span class="text-leaf">café calm.</span></p>
+          <p class="mt-4 max-w-lg text-ink/65">Authentic Thai plates, Western comfort and proper coffee, under one roof in Farlim, Air Itam, Penang.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <NuxtLink to="/menu" class="btn-primary">Order now →</NuxtLink>
+            <NuxtLink to="/booking" class="btn-outline">Book a table</NuxtLink>
+          </div>
+        </div>
 
-  <!-- Background glow -->
-  <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-light to-charcoal"></div>
-
-  <!-- Floating blur orbs -->
-  <div class="absolute top-10 left-10 w-72 h-72 bg-primary/20 blur-3xl rounded-full animate-pulse"></div>
-  <div class="absolute bottom-10 right-10 w-72 h-72 bg-gold/10 blur-3xl rounded-full animate-pulse"></div>
-
-  <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-    <!-- LEFT: TEXT STORY -->
-    <div>
-
-      <h2 class="font-display text-4xl md:text-5xl text-cream leading-tight">
-        Flavours that
-        <span class="text-gold">move</span> with emotion
-      </h2>
-
-      <p class="text-cream/60 mt-6 text-sm leading-relaxed">
-        At Dareia, every dish is crafted with intention — bold Thai spices,
-        comforting Western classics, and coffee that completes the moment.
-      </p>
-
-      <div class="flex gap-4 mt-8">
-        <NuxtLink to="/menu" class="btn-primary px-6 py-3">
-          Explore Menu
-        </NuxtLink>
-
-        <NuxtLink to="/booking" class="btn-outline px-6 py-3">
-          Book Table
-        </NuxtLink>
+        <!-- hero plate -->
+        <div class="relative mx-auto aspect-square w-full max-w-md lg:col-span-5" :style="{ transform: `translate(calc(var(--mx,0) * -14px), calc(var(--my,0) * -14px))` }">
+          <div class="absolute inset-0 rounded-full bg-chili" />
+          <div class="absolute inset-[7%] overflow-hidden rounded-full border-[10px] border-paper shadow-[0_40px_80px_-30px_rgba(110,11,18,.7)] ph">
+            <img v-if="!heroFail" src="/menu/33.webp" alt="Tom Yam Creamy Seafood" class="h-full w-full object-cover" @error="heroFail = true" />
+            <span v-else class="grid h-full place-items-center text-8xl">🍜</span>
+          </div>
+          <svg viewBox="0 0 200 200" class="absolute inset-0 animate-spin-slow text-paper"><defs><path id="c" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0" /></defs>
+            <text font-size="10.5" letter-spacing="3.4" fill="currentColor" font-weight="700"><textPath href="#c">BEST SELLER · CREAMY TOM YAM · BEST SELLER · CREAMY TOM YAM ·</textPath></text></svg>
+          <div class="absolute -bottom-3 -left-3 rotate-[-8deg] rounded-2xl bg-leaf px-4 py-3 font-display text-white shadow-xl">
+            <p class="text-xs uppercase tracking-widest text-white/70">from</p><p class="text-2xl font-semibold">RM{{ lowest }}</p>
+          </div>
+        </div>
       </div>
+    </section>
 
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="relative -rotate-1 overflow-hidden bg-chili py-4 text-paper">
+      <div class="flex w-max animate-marquee whitespace-nowrap font-display text-3xl italic sm:text-4xl">
+        <span v-for="n in 2" :key="n" class="flex items-center">
+          <span v-for="w in words" :key="w" class="mx-6 flex items-center gap-12">{{ w }} <CurryLeaf class="h-6 w-6 text-leaf-light" /></span>
+        </span>
+      </div>
     </div>
 
-    <!-- RIGHT: 3D STYLE FOOD HERO -->
-    <div class="relative flex justify-center">
-
-      <!-- rotating glow ring -->
-      <div class="absolute w-72 h-72 rounded-full border border-gold/20 animate-spin-slow"></div>
-
-      <!-- MAIN OBJECT -->
-      <div class="relative w-64 h-64 md:w-80 md:h-80">
-
-        <img
-          src="/tomyam.png"
-          class="w-full h-full object-contain drop-shadow-2xl animate-[float_4s_ease-in-out_infinite]"
-        />
-
-      </div>
-
-      <!-- floating labels -->
-      <div class="absolute top-10 left-0 bg-primary border border-gold/30 px-3 py-1 text-xs text-gold animate-bounce">
-        🌶️ Signature Tom Yam
-      </div>
-
-      <div class="absolute bottom-10 right-0 bg-charcoal border border-gold/20 px-3 py-1 text-xs text-cream/70 animate-pulse">
-        Fresh Daily Cooked
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-    <!-- ═══════════════════════════════════════════════
-         BEST SELLERS
-    ═══════════════════════════════════════════════ -->
-    <section class="py-20 px-4 bg-charcoal bg-thai-pattern">
-      <div class="max-w-6xl mx-auto">
-
-        <!-- Header -->
-        <div class="text-center mb-14">
-          <div class="ornamental-line text-xs mb-4 justify-center">
-            <span class="tracking-[0.4em] text-gold/50 text-xs">MUST TRY</span>
-          </div>
-
-          <h2 class="section-title text-3xl sm:text-4xl mb-3">
-            Our Best Sellers
-          </h2>
-
-          <p class="text-cream/50 font-sans max-w-md mx-auto text-sm">
-            Dishes our regulars can't stop ordering. Crowd-pleasing, full of flavour.
-          </p>
+    <!-- ═══ BEST SELLERS 3D ═══ -->
+    <section class="relative overflow-hidden px-5 py-24 sm:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-6 text-center">
+          <p class="text-xs uppercase tracking-[.3em] text-leaf">The rotation</p>
+          <h2 class="mt-2 font-display text-5xl font-semibold sm:text-7xl">Best sellers, <em class="text-chili">on repeat.</em></h2>
         </div>
-
-        <!-- Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          <div
-            v-for="item in bestSellers"
-            :key="item.id"
-            class="group bg-charcoal-light border border-gold/10 hover:border-gold/40 transition-all duration-300 overflow-hidden"
-          >
-
-            <!-- IMAGE -->
-            <div class="relative overflow-hidden aspect-[4/5]">
-              <img
-                :src="item.image"
-                :alt="item.name"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-
-              <!-- gradient overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent"></div>
-
-              <!-- badge -->
-              <div class="absolute top-3 right-3 bg-gold text-charcoal text-xs px-3 py-1 font-semibold">
-                Best Seller
-              </div>
-            </div>
-
-            <!-- CONTENT -->
-            <div class="p-5 flex flex-col gap-2">
-
-              <h3 class="font-sans font-semibold text-cream text-base leading-tight">
-                {{ item.name }}
-              </h3>
-
-              <p class="text-cream/50 font-sans text-xs leading-relaxed">
-                {{ item.desc }}
-              </p>
-
-              <div class="flex items-center justify-between mt-3">
-                <span class="font-display text-gold text-lg">
-                  {{ item.price }}
-                </span>
-
-                <button
-                  class="text-xs border border-gold/40 text-gold px-3 py-1.5 hover:bg-gold hover:text-charcoal transition-colors"
-                  @click.stop="addToCartDirect(item)"
-                >
-                  + Add
-                </button>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
-        <!-- CTA -->
-        <div class="text-center mt-10">
-          <NuxtLink to="/menu" class="btn-outline px-10">
-            View Full Menu
-          </NuxtLink>
-        </div>
-
+        <ClientOnly><BestsellerRing class="reveal" /><template #fallback><div class="h-[480px]" /></template></ClientOnly>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════
-         OPERATING HOURS
-    ═══════════════════════════════════════════════ -->
-    <section class="py-20 px-4 bg-charcoal-light">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="section-title text-3xl sm:text-4xl mb-3">Operating Hours</h2>
-          <p class="text-cream/50 font-sans text-sm">We're open every day — come visit us!</p>
+    <!-- ═══ TODAY ═══ -->
+    <section class="bg-blush/60 px-5 py-24 sm:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10"><p class="text-xs uppercase tracking-[.3em] text-leaf">Come back daily</p>
+          <h2 class="mt-2 font-display text-5xl font-semibold sm:text-6xl">A new reason <em class="text-chili">every day.</em></h2></div>
+        <ClientOnly><TodayPick class="reveal" /><template #fallback><div class="h-64" /></template></ClientOnly>
+      </div>
+    </section>
+
+    <!-- ═══ HEAT DIAL ═══ -->
+    <section class="px-5 py-24 sm:px-8"><div class="reveal mx-auto max-w-7xl"><HeatDial /></div></section>
+
+    <!-- ═══ LUNCH SET ═══ -->
+    <section class="px-5 sm:px-8">
+      <div class="reveal mx-auto grid max-w-7xl items-center gap-6 rounded-[40px] border-2 border-chili p-8 sm:p-12 md:grid-cols-5">
+        <div class="md:col-span-2">
+          <p class="text-xs uppercase tracking-[.3em] text-chili">Set lunch · daily 12–3PM</p>
+          <p class="mt-2 font-display text-4xl font-semibold leading-none sm:text-5xl">{{ lunchLabel }}</p>
+          <p class="mt-3 font-mono text-3xl text-leaf">{{ lunchClock }}</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-xl mx-auto">
-          <div
-            v-for="row in operatingHours"
-            :key="row.day"
-            :class="[
-              'flex justify-between items-center px-5 py-3 border',
-              row.today
-                ? 'border-gold bg-gold/10 text-gold'
-                : 'border-gold/20 text-cream/70',
-            ]"
-          >
-            <span class="font-sans font-medium text-sm">
-              {{ row.day }}
-              <span v-if="row.today" class="ml-2 text-xs bg-gold text-charcoal px-2 py-0.5">TODAY</span>
-            </span>
-            <span class="font-sans text-sm">{{ row.hours }}</span>
+        <div class="grid gap-3 sm:grid-cols-3 md:col-span-3">
+          <div v-for="k in kombos" :key="k.n" class="rounded-3xl bg-blush p-5 text-center">
+            <p class="text-xs uppercase tracking-widest text-leaf">Kombo {{ k.n }}</p>
+            <p class="mt-1 font-display text-3xl font-semibold text-chili">RM{{ k.p }}</p>
+            <p class="mt-1 text-sm text-ink/60">{{ k.d }}</p>
           </div>
-        </div>
-        <div class="text-center mt-8">
-          <div class="inline-flex items-center gap-2 text-gold/60 font-sans text-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-            </svg>
-            Reservations: +6019-8808724
-          </div>
+          <p class="text-xs text-ink/50 sm:col-span-3">Every combo includes Syrup Lime Iced or Black Tea Lime Iced.</p>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════
-         MAP + DISTANCE TO LANDMARKS
-    ═══════════════════════════════════════════════ -->
-    <section class="py-20 px-4 bg-charcoal">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="section-title text-3xl sm:text-4xl mb-3">Find Us</h2>
-          <p class="text-cream/50 font-sans text-sm">
-            No 39A, Medan Angsana, Farlim, Air Itam, Penang
-          </p>
-        </div>
+    <!-- ═══ SPIN ═══ -->
+    <section class="px-5 py-24 sm:px-8"><div class="reveal mx-auto max-w-6xl"><SpinWok /></div></section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <!-- Map embed -->
-          <div class="border border-gold/30 overflow-hidden">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.183921481467!2d100.28017157567724!3d5.3889169353057875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304ac1002259bc15%3A0x660a2d369418163a!2sDAREIA%20COFFEE%20FARLIM%20X%20THAI%20FOOD!5e0!3m2!1sen!2smy!4v1779167574966!5m2!1sen!2smy" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
+    <!-- ═══ PASSPORT ═══ -->
+    <section class="px-5 pb-24 sm:px-8"><div class="reveal mx-auto max-w-6xl"><ClientOnly><Passport /></ClientOnly></div></section>
 
-          <!-- Distance to landmarks -->
-          <div class="space-y-4">
-            <h3 class="font-sans font-semibold text-gold text-sm uppercase tracking-widest mb-5">
-              Distance from Tourist Hotspots
-            </h3>
-            <div
-              v-for="lm in landmarks"
-              :key="lm.name"
-              class="flex items-center gap-4 bg-charcoal-light border border-gold/15 px-5 py-4 hover:border-gold/40 transition-colors"
-            >
-              <div class="text-2xl flex-shrink-0">{{ lm.icon }}</div>
-              <div class="flex-1 min-w-0">
-                <p class="font-sans font-medium text-cream text-sm">{{ lm.name }}</p>
-                <p class="text-cream/40 font-sans text-xs">{{ lm.area }}</p>
-              </div>
-              <div class="text-right flex-shrink-0">
-                <p class="font-display text-gold text-base">{{ lm.distance }}</p>
-                <p class="text-cream/40 font-sans text-xs">{{ lm.time }}</p>
-              </div>
-            </div>
-
-            <a
-              href="https://maps.google.com/?q=No+39A+Medan+Angsana+Farlim+Air+Itam+Penang"
-              target="_blank"
-              class="btn-primary w-full text-center flex items-center justify-center gap-2 mt-6"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              </svg>
-              Get Directions
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════
-         SOCIAL PROOF / CTA STRIP
-    ═══════════════════════════════════════════════ -->
-    <section class="bg-primary py-14 px-4 text-center">
-      <div class="max-w-2xl mx-auto">
-        <p class="font-serif text-cream/80 text-xl italic mb-2">"Best Thai food in Penang, hands down."</p>
-        <p class="text-gold/60 font-sans text-xs tracking-widest uppercase mb-8">— Our regulars</p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <NuxtLink to="/menu" class="btn-primary px-10">Order Now</NuxtLink>
-          <a
-            href="https://www.instagram.com/dareiacoffeexthaifood"
-            target="_blank"
-            class="btn-outline px-10"
-          >Follow Us</a>
+    <!-- ═══ VISIT ═══ -->
+    <section class="px-5 pb-24 sm:px-8">
+      <div class="reveal mx-auto max-w-7xl overflow-hidden rounded-[48px] bg-chili p-10 text-center text-paper sm:p-16 relative">
+        <CurryLeaf class="absolute -left-10 -bottom-10 h-56 w-56 rotate-45 text-leaf/50" />
+        <CurryLeaf class="absolute -right-8 -top-8 h-48 w-48 -rotate-[30deg] text-leaf/50" />
+        <h2 class="relative font-display text-5xl font-semibold leading-none sm:text-7xl">Your table<br>is <em>waiting.</em></h2>
+        <p class="relative mx-auto mt-5 max-w-md text-paper/80">Farlim, Air Itam, Penang · Open daily 11AM – 10PM</p>
+        <div class="relative mt-8 flex flex-wrap justify-center gap-3">
+          <a :href="`https://wa.me/60198808724`" target="_blank" rel="noopener" class="rounded-full bg-paper px-7 py-3.5 font-semibold uppercase tracking-wider text-chili transition hover:bg-leaf hover:text-white">WhatsApp us</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Dareia+Coffee+x+Thai+Food+Farlim+Air+Itam+Penang" target="_blank" rel="noopener" class="rounded-full border-2 border-paper px-7 py-3 font-semibold uppercase tracking-wider transition hover:bg-paper hover:text-chili">Get directions</a>
         </div>
       </div>
     </section>
@@ -276,100 +114,39 @@
 </template>
 
 <script setup>
-const { addItem, openCart } = useCart()
-const router = useRouter()
-  
-const bestSellers = [
-  {
-    id: 1,
-    name: 'Ayam Pad Prik',
-    image: '/best-seller/ayampadrik.jpg',
-    desc: 'Spicy Thai stir-fried chicken with bold chilli punch.',
-    price: 'RM 9.90',
-  },
-  {
-    id: 2,
-    name: 'Chicken Chop',
-    image: '/best-seller/chickenchop.jpg',
-    desc: 'Juicy grilled chicken served with signature sauce & fries.',
-    price: 'RM 17.90',
-  },
-  {
-    id: 3,
-    name: 'Nasi Goreng Kampung Thai',
-    image: '/best-seller/nasigorengkampugthai.jpg',
-    desc: 'Classic Thai village fried rice with anchovies & spice.',
-    price: 'RM 9.90',
-  },
-  {
-    id: 4,
-    name: 'Siakap Tiga Rasa',
-    image: '/best-seller/siakaptigarase.jpg',
-    desc: 'Sea bass in sweet, sour & spicy Thai sauce.',
-    price: 'RM 35.90',
-  },
-  {
-    id: 5,
-    name: 'Thai Milk Tea',
-    image: '/best-seller/thaimilktea.jpg',
-    desc: 'Creamy, sweet Thai tea brewed the authentic way.',
-    price: 'RM 7.90',
-  },
-  {
-    id: 6,
-    name: 'Tom Yam Berkrim Seafood',
-    image: '/best-seller/tomyamberkrimseafood.jpg',
-    desc: 'Rich creamy Tom Yam loaded with fresh seafood.',
-    price: 'RM 14.90',
-  },
-]
+const { menuItems } = useMenu()
+const { now, secOfDay, hms } = useMyClock()
+const hero = ref(null)
+const heroFail = ref(false)
+const lowest = computed(() => Math.min(...menuItems.filter((i) => i.category !== 'snacks' && i.price > 8).map((i) => i.price)).toFixed(2))
+const words = ['Tom Yam', 'ต้มยำ', 'Spanish Latte', 'Pad Prik', 'ชาเย็น', 'Butter Prawns', 'Thai Milk Tea', 'ผัดพริก']
+const kombos = [{ n: 'A', p: '12.90', d: 'Nasi + Drink' }, { n: 'B', p: '18.90', d: 'Chicken + Drink' }, { n: 'C', p: '19.90', d: 'Pasta + Drink' }]
+const leaves = [
+  { w: 90, x: '4%', y: '16%', d: 26, r: 20 }, { w: 60, x: '46%', y: '8%', d: 40, r: -35 }, { w: 120, x: '90%', y: '62%', d: 18, r: 150 },
+  { w: 50, x: '30%', y: '82%', d: 52, r: 70 }, { w: 70, x: '62%', y: '90%', d: 34, r: -110 },
+].map((l, k) => ({ k, style: { width: l.w + 'px', height: l.w + 'px', left: l.x, top: l.y, '--r': l.r + 'deg', opacity: 0.85,
+  translate: `calc(var(--mx,0) * ${l.d}px) calc(var(--my,0) * ${l.d}px)`, animationDelay: k * -1.3 + 's' } }))
 
-const today = new Date().getDay() // 0=Sun, 1=Mon...
-const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-
-const operatingHours = [
-  'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
-].map((day, i) => ({
-  day,
-  hours: '11:00 AM – 10:00 PM',
-  today: dayNames[today] === day,
-}))
-
-const landmarks = [
-  { icon: '🚡', name: 'Penang Hill (Bukit Bendera)', area: 'Air Itam', distance: '1.2 km', time: '~5 min drive' },
-  { icon: '🛕', name: 'Kek Lok Si Temple', area: 'Air Itam', distance: '2.0 km', time: '~8 min drive' },
-  { icon: '🏖️', name: 'Batu Ferringhi Beach', area: 'Penang', distance: '12 km', time: '~20 min drive' },
-  { icon: '🏙️', name: 'Georgetown Heritage Zone', area: 'Georgetown', distance: '8 km', time: '~15 min drive' },
-  { icon: '🌊', name: 'Penang National Park', area: 'Teluk Bahang', distance: '18 km', time: '~30 min drive' },
-]
-
-function goToMenu() {
-  router.push('/menu')
+function parallax(e) {
+  const r = hero.value.getBoundingClientRect()
+  hero.value.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2)
+  hero.value.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2)
 }
 
-function addToCartDirect(item) {
-  addItem({ id: item.id, name: item.name, price: item.priceNum })
-  openCart()
-}
+// live open status (Malaysia time, 11:00–22:00 daily)
+const open = computed(() => now.value && secOfDay.value >= 39600 && secOfDay.value < 79200)
+const status = computed(() => !now.value ? 'Daily · 11AM – 10PM' : open.value ? `Open now · closes 10PM` : 'Closed · opens 11AM')
+// lunch window 12:00–15:00
+const lunchLabel = computed(() => !now.value ? 'Set lunch deals' : secOfDay.value >= 43200 && secOfDay.value < 54000 ? 'Ends in' : 'Next set lunch in')
+const lunchClock = computed(() => {
+  if (!now.value) return '--:--:--'
+  const s = secOfDay.value
+  return hms(s >= 43200 && s < 54000 ? 54000 - s : s < 43200 ? 43200 - s : 86400 - s + 43200)
+})
 
-const heroSlides = [
-  {
-    image: '/banners/1.webp',
-    tag: 'Signature Dish',
-    title: 'Authentic Thai Flavours',
-    desc: 'Bold, spicy, and crafted fresh every day.'
-  },
-  {
-    image: '/banners/2.webp',
-    tag: 'Coffee Culture',
-    title: 'Tea Time with Dareia!',
-    desc: 'think tea time, think dareia'
-  },
-  {
-    image: '/banners/1.webp',
-    tag: 'Set Lunch Promo',
-    title: 'Affordable Premium Meals',
-    desc: 'From RM12.90 — daily satisfaction.'
-  }
-]
+useHead({ title: 'Dareia Coffee x Thai Food — Penang' })
 </script>
+
+<style scoped>
+.leaf { transition: translate .25s ease-out; }
+</style>
