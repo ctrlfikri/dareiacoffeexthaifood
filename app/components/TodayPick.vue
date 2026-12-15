@@ -1,27 +1,27 @@
 <template>
-  <div>
-    <div class="grid gap-6 lg:grid-cols-5">
-      <div class="lg:col-span-3 relative overflow-hidden rounded-[36px] bg-leaf-dark p-8 sm:p-10 text-paper">
-        <CurryLeaf class="absolute -right-8 -bottom-8 h-52 w-52 rotate-[200deg] text-leaf-light/30" />
-        <p class="text-xs uppercase tracking-[.3em] text-leaf-light">Today · {{ today.day }}</p>
-        <h3 class="mt-2 font-display text-4xl sm:text-5xl font-semibold leading-none">{{ today.title }}</h3>
-        <p class="mt-3 max-w-md text-paper/75">{{ today.blurb }}</p>
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <span class="rounded-full bg-paper px-4 py-2 font-display text-lg text-ink">{{ pick.name }} · RM{{ pick.price.toFixed(2) }}</span>
-          <button class="btn-primary" @click="addItem({ id: pick.id, name: pick.name, price: pick.price })">Add to order</button>
-        </div>
-        <p v-if="left" class="mt-6 text-sm text-paper/70">Tomorrow's pick drops in <span class="font-mono text-leaf-light">{{ left }}</span></p>
+  <div class="grid gap-5 lg:grid-cols-5">
+    <div class="clip lg:col-span-3 rounded-[36px] bg-leaf-dark p-7 text-paper sm:p-10">
+      <CurryLeaf class="absolute bottom-4 right-4 h-44 w-44 rotate-[200deg] text-leaf-light/25 sm:h-56 sm:w-56" />
+      <p class="eyebrow !text-leaf-light"><span class="th !text-paper">วันนี้</span><i />Today · {{ today.day }}</p>
+      <h3 class="mt-4 font-display text-4xl font-semibold leading-none sm:text-6xl">{{ today.title }}</h3>
+      <p class="mt-4 max-w-md text-paper/75">{{ today.blurb }}</p>
+      <div class="relative mt-7 flex flex-wrap items-center gap-3">
+        <span class="rounded-full bg-paper px-4 py-2.5 font-display text-base text-ink sm:text-lg">{{ pick.name }} · RM{{ pick.price.toFixed(2) }}</span>
+        <button class="btn-primary" @click="addItem({ id: pick.id, name: pick.name, price: pick.price })">Add to order</button>
       </div>
-      <div class="lg:col-span-2 rounded-[36px] border border-ink/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[.3em] text-chili">This week's lineup</p>
-        <ul class="mt-4 divide-y divide-ink/10">
-          <li v-for="(d, i) in week" :key="d.day" class="flex items-center justify-between py-2.5 text-sm" :class="i === dow ? 'font-semibold text-chili' : 'text-ink/70'">
-            <span class="w-12">{{ d.day }}</span><span class="flex-1">{{ d.title }}</span>
-            <span v-if="i === dow" class="rounded-full bg-chili px-2 py-0.5 text-[10px] text-white">TODAY</span>
-            <span v-else-if="i === (dow + 1) % 7" class="text-[10px] uppercase tracking-wider text-leaf">Tomorrow</span>
-          </li>
-        </ul>
-      </div>
+      <p v-if="left" class="relative mt-7 text-sm text-paper/70">Tomorrow's pick drops in <span class="font-mono text-leaf-light">{{ left }}</span></p>
+    </div>
+
+    <div class="rounded-[36px] border border-ink/10 bg-white p-6 sm:p-7 lg:col-span-2">
+      <p class="eyebrow !text-chili">This week's lineup</p>
+      <ul class="mt-4 divide-y divide-dashed divide-ink/15">
+        <li v-for="(d, i) in week" :key="d.day" class="flex items-center gap-3 py-3 text-sm" :class="i === dow ? 'font-semibold text-chili' : 'text-ink/70'">
+          <span class="w-10 shrink-0 font-display text-base">{{ d.day }}</span>
+          <span class="min-w-0 flex-1 truncate">{{ d.title }}</span>
+          <span v-if="i === dow" class="shrink-0 rounded-full bg-chili px-2.5 py-0.5 text-[10px] font-bold text-white">TODAY</span>
+          <span v-else-if="i === (dow + 1) % 7" class="shrink-0 text-[10px] font-bold uppercase tracking-wider text-leaf">Tomorrow</span>
+        </li>
+      </ul>
     </div>
   </div>
 </template>

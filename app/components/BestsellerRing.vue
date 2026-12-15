@@ -3,26 +3,23 @@
     <div class="ring-stage" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @pointerleave="hover = false" @pointerenter="hover = true">
       <div class="ring" :style="{ transform: `rotateY(${angle}deg)` }">
         <div v-for="(p, i) in picks" :key="p.id" class="face" :style="faceStyle(i)">
-          <div class="arch ph">
-            <img v-if="!failed[p.id]" :src="`/menu/${p.item.image}.webp`" :alt="p.item.name" draggable="false" @error="failed[p.id] = true" class="h-full w-full object-cover" />
-            <span v-else class="grid h-full place-items-center text-6xl">🍽️</span>
-            <span class="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-chili px-3 py-1 text-[11px] font-bold tracking-widest text-white">#{{ i + 1 }}</span>
-          </div>
-          <p class="mt-2 text-center font-display text-sm font-semibold leading-tight">{{ p.item.name }}</p>
+          <Ogee :src="`/menu/${p.item.image}.webp`" :alt="p.item.name" ratio="4 / 5">
+            <span class="absolute left-1/2 top-[22%] -translate-x-1/2 rounded-full bg-chili px-3 py-1 text-[11px] font-bold tracking-widest text-white">#{{ i + 1 }}</span>
+          </Ogee>
         </div>
       </div>
     </div>
 
-    <div class="mx-auto mt-6 flex max-w-xl flex-col items-center gap-3 text-center">
-      <p class="text-xs uppercase tracking-[.3em] text-leaf">Now showing · #{{ active + 1 }}</p>
-      <h3 class="font-display text-3xl sm:text-4xl font-semibold">{{ picks[active].item.name }}</h3>
-      <p class="text-ink/65">{{ picks[active].why }}</p>
-      <div class="mt-1 flex items-center gap-3">
-        <button class="grid h-11 w-11 place-items-center rounded-full border border-ink/15 hover:bg-ink hover:text-paper transition" aria-label="Previous" @click="go(-1)">←</button>
-        <button class="btn-primary" @click="addItem({ id: picks[active].item.id, name: picks[active].item.name, price: picks[active].item.price })">Add · RM{{ picks[active].item.price.toFixed(2) }}</button>
-        <button class="grid h-11 w-11 place-items-center rounded-full border border-ink/15 hover:bg-ink hover:text-paper transition" aria-label="Next" @click="go(1)">→</button>
+    <div class="mx-auto mt-4 flex max-w-xl flex-col items-center gap-3 text-center">
+      <p class="font-thai text-sm text-leaf-light">ขายดีอันดับ {{ active + 1 }}</p>
+      <h3 class="font-display text-3xl font-semibold text-paper sm:text-4xl">{{ picks[active].item.name }}</h3>
+      <p class="max-w-md text-paper/70">{{ picks[active].why }}</p>
+      <div class="mt-2 flex items-center gap-3">
+        <button class="grid h-11 w-11 place-items-center rounded-full border border-paper/30 text-paper transition hover:bg-paper hover:text-wok" aria-label="Previous" @click="go(-1)">←</button>
+        <button class="btn-light" @click="addItem({ id: picks[active].item.id, name: picks[active].item.name, price: picks[active].item.price })">Add · RM{{ picks[active].item.price.toFixed(2) }}</button>
+        <button class="grid h-11 w-11 place-items-center rounded-full border border-paper/30 text-paper transition hover:bg-paper hover:text-wok" aria-label="Next" @click="go(1)">→</button>
       </div>
-      <p class="text-xs text-ink/40">Drag the ring to spin it</p>
+      <p class="text-xs text-paper/40">Drag the ring to spin it</p>
     </div>
   </div>
 </template>
@@ -43,13 +40,12 @@ const picks = [
 const step = 360 / picks.length
 const angle = ref(0)
 const hover = ref(false)
-const failed = reactive({})
 const active = computed(() => ((Math.round(-angle.value / step) % picks.length) + picks.length) % picks.length)
 
 function faceStyle(i) {
   const a = (i * step + angle.value) * (Math.PI / 180)
   const facing = (Math.cos(a) + 1) / 2
-  return { transform: `rotateY(${i * step}deg) translateZ(var(--r))`, opacity: 0.25 + facing * 0.75, filter: `saturate(${0.5 + facing * 0.5})` }
+  return { transform: `rotateY(${i * step}deg) translateZ(var(--r))`, opacity: 0.3 + facing * 0.7, filter: `saturate(${0.5 + facing * 0.5})` }
 }
 
 let raf, dragging = false, sx = 0, sa = 0, resumeAt = 0, tween = null
@@ -71,10 +67,9 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 </script>
 
 <style scoped>
-.ring-stage { --r: 300px; --w: 220px; height: 380px; perspective: 1400px; cursor: grab; touch-action: pan-y; display: grid; place-items: center; }
+.ring-stage { --r: 290px; --w: 210px; height: 360px; perspective: 1300px; cursor: grab; touch-action: pan-y; display: grid; place-items: center; overflow: hidden; }
 .ring-stage:active { cursor: grabbing; }
-.ring { position: relative; width: var(--w); height: 320px; transform-style: preserve-3d; }
+.ring { position: relative; width: var(--w); height: calc(var(--w) * 1.25); transform-style: preserve-3d; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; user-select: none; }
-.arch { position: relative; height: 280px; overflow: hidden; border-radius: 999px 999px 28px 28px; border: 6px solid #fff; box-shadow: 0 30px 50px -25px rgba(110, 11, 18, .55), 0 0 0 1.5px rgba(62, 125, 60, .5); }
-@media (max-width: 640px) { .ring-stage { --r: 215px; --w: 165px; height: 330px; } .arch { height: 230px; } .ring { height: 280px; } }
+@media (max-width: 640px) { .ring-stage { --r: 185px; --w: 138px; height: 280px; perspective: 1000px; } }
 </style>

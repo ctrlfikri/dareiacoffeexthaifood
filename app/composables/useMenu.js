@@ -1,11 +1,11 @@
 // Single source of truth for the menu (used by /menu and the landing page).
 // Photos live in /public/menu/<image>.webp — missing photos fall back to a styled placeholder.
 export const categories = [
-  { key: 'all',     icon: '🍽️', label: 'All' },
-  { key: 'thai',    icon: '🌶️', label: 'Thai Food' },
-  { key: 'western', icon: '🍗', label: 'Western' },
-  { key: 'drinks',  icon: '☕', label: 'Drinks' },
-  { key: 'snacks',  icon: '🍟', label: 'Snacks' },
+  { key: 'all',     icon: '🍽️', label: 'All', th: 'ทั้งหมด' },
+  { key: 'thai',    icon: '🌶️', label: 'Thai Food', th: 'อาหารไทย' },
+  { key: 'western', icon: '🍗', label: 'Western', th: 'อาหารตะวันตก' },
+  { key: 'drinks',  icon: '☕', label: 'Drinks', th: 'เครื่องดื่ม' },
+  { key: 'snacks',  icon: '🍟', label: 'Add-ons', th: 'ของทานเล่น' },
 ]
 
 export const menuItems = [

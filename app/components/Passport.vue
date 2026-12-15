@@ -1,24 +1,30 @@
 <template>
-  <div class="relative overflow-hidden rounded-[40px] border-2 border-leaf/40 bg-white p-6 sm:p-10">
-    <div class="grid items-center gap-8 md:grid-cols-2">
+  <div class="clip rounded-[36px] border-2 border-leaf/40 bg-white p-6 sm:rounded-[44px] sm:p-10 lg:p-12">
+    <CurryLeaf class="absolute -top-5 right-2 h-28 w-28 rotate-45 text-leaf/10" />
+    <div class="relative grid items-center gap-10 md:grid-cols-2 md:gap-14">
       <div>
-        <p class="text-xs uppercase tracking-[.3em] text-leaf">Dareia Passport</p>
-        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-semibold leading-none">Collect <em class="text-chili">{{ GOAL }} leaves.</em><br>Get a free {{ REWARD }}.</h2>
-        <p class="mt-4 max-w-md text-ink/65">Every visit, find today's secret word on our counter card and type it below. One leaf per day, valid for {{ DAYS }} days.</p>
-        <form v-if="!done" class="mt-5 flex max-w-sm gap-2" @submit.prevent="stamp">
+        <p class="eyebrow"><span class="th">สมุดสะสม</span><i />Dareia Passport</p>
+        <h2 class="h-display mt-4">Collect <em>{{ GOAL }} leaves.</em><br>Get a free {{ REWARD }}.</h2>
+        <p class="lead mt-5">Every visit, find today's secret word on our counter card and type it below. One leaf per day, valid for {{ DAYS }} days.</p>
+        <form v-if="!done" class="mt-6 flex max-w-md flex-col gap-2 min-[420px]:flex-row" @submit.prevent="stamp">
           <input v-model="word" class="thai-input uppercase tracking-widest" placeholder="Today's secret word" autocomplete="off" />
-          <button class="btn-primary !px-5">Stamp</button>
+          <button class="btn-primary">Stamp</button>
         </form>
-        <p class="mt-3 min-h-6 text-sm" :class="ok ? 'text-leaf' : 'text-chili'">{{ msg }}</p>
+        <p class="mt-3 min-h-6 text-sm font-semibold" :class="ok ? 'text-leaf' : 'text-chili'">{{ msg }}</p>
       </div>
       <div>
-        <div class="grid grid-cols-3 gap-3">
-          <div v-for="n in GOAL" :key="n" class="grid aspect-square place-items-center rounded-3xl border-2 border-dashed transition-all duration-500"
-            :class="n <= count ? 'border-leaf bg-leaf/10 scale-100' : 'border-ink/15'">
-            <CurryLeaf class="h-1/2 w-1/2 transition-all duration-700" :class="n <= count ? 'text-leaf rotate-0 scale-100' : 'text-ink/10 -rotate-45 scale-75'" />
+        <div class="rounded-[28px] bg-paper p-4 ring-1 ring-ink/10 sm:p-5">
+          <div class="mb-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.2em] text-ink/50">
+            <span>No. 0001</span><span class="font-thai text-xs normal-case tracking-normal text-leaf">หนังสือเดินทางอร่อย</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div v-for="n in GOAL" :key="n" class="grid aspect-square place-items-center rounded-full border-2 border-dashed transition-all duration-500"
+              :class="n <= count ? 'border-leaf bg-leaf/10' : 'border-ink/15'">
+              <CurryLeaf class="h-1/2 w-1/2 transition-all duration-700" :class="n <= count ? 'rotate-0 scale-100 text-leaf' : 'scale-75 -rotate-45 text-ink/10'" />
+            </div>
           </div>
         </div>
-        <div v-if="done" class="mt-5 rounded-3xl bg-chili p-5 text-center text-white">
+        <div v-if="done" class="mt-4 rounded-3xl bg-chili p-5 text-center text-white">
           <p class="font-display text-2xl">🎉 Free {{ REWARD }} unlocked</p>
           <p class="mt-1 text-sm text-white/80">Show this to our team at the counter</p>
           <button class="mt-3 rounded-full bg-white px-5 py-2 text-sm font-bold text-chili" @click="redeem">Staff: mark redeemed</button>

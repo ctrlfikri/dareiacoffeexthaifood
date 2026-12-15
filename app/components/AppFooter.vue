@@ -1,31 +1,37 @@
 <template>
-  <footer class="relative bg-wok text-paper overflow-hidden">
-    <CurryLeaf class="absolute -right-10 -top-10 w-64 h-64 text-leaf/30 rotate-45" />
-    <CurryLeaf class="absolute left-10 -bottom-16 w-48 h-48 text-leaf/20 -rotate-12" />
-    <div class="relative mx-auto max-w-7xl px-6 py-16 grid gap-12 md:grid-cols-4">
-      <div class="md:col-span-2">
-        <p class="font-display text-6xl sm:text-7xl leading-none">Dareia<span class="text-leaf-light">.</span></p>
-        <p class="mt-2 tracking-[.3em] text-xs uppercase text-paper/60">Coffee × Thai Food</p>
-        <p class="mt-6 max-w-sm text-paper/70 leading-relaxed">Western, local &amp; authentic Thai food, plus a proper cup of coffee. Farlim, Air Itam, Penang.</p>
+  <footer class="clip bg-wok text-paper">
+    <div class="lai text-leaf-light/60" aria-hidden="true" />
+    <CurryLeaf class="absolute right-4 top-10 h-40 w-40 rotate-45 text-leaf/25 sm:h-56 sm:w-56" />
+    <div class="wrap relative grid gap-12 py-16 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="font-thai text-lg text-leaf-light">ยินดีต้อนรับ</p>
+        <p class="mt-1 font-display text-[clamp(3.5rem,9vw,6rem)] font-semibold leading-none">Dareia<span class="text-leaf-light">.</span></p>
+        <p class="mt-2 text-xs uppercase tracking-[.3em] text-paper/60">Coffee × Thai Food</p>
+        <p class="mt-6 max-w-sm leading-relaxed text-paper/70">Western, local &amp; authentic Thai food, plus a proper cup of coffee. Farlim, Air Itam, Penang.</p>
       </div>
-      <div>
-        <h4 class="text-xs uppercase tracking-[.25em] text-leaf-light mb-4">Explore</h4>
-        <ul class="space-y-2 text-paper/80">
-          <li><NuxtLink to="/menu" class="hover:text-leaf-light">Menu</NuxtLink></li>
-          <li><NuxtLink to="/booking" class="hover:text-leaf-light">Book a table / event</NuxtLink></li>
-          <li><NuxtLink to="/about" class="hover:text-leaf-light">Our story</NuxtLink></li>
+      <div class="md:col-span-3 md:col-start-7">
+        <h4 class="mb-4 text-xs font-bold uppercase tracking-[.25em] text-leaf-light">Explore</h4>
+        <ul class="space-y-2.5 text-paper/85">
+          <li><NuxtLink to="/menu" class="transition hover:text-leaf-light">Menu <span class="font-thai text-xs text-paper/40">เมนู</span></NuxtLink></li>
+          <li><NuxtLink to="/booking" class="transition hover:text-leaf-light">Book a table / event <span class="font-thai text-xs text-paper/40">จองโต๊ะ</span></NuxtLink></li>
+          <li><NuxtLink to="/about" class="transition hover:text-leaf-light">Our story <span class="font-thai text-xs text-paper/40">เรื่องของเรา</span></NuxtLink></li>
         </ul>
       </div>
-      <div>
-        <h4 class="text-xs uppercase tracking-[.25em] text-leaf-light mb-4">Find us</h4>
-        <p class="text-paper/80 text-sm leading-relaxed">Farlim, Air Itam<br>Penang<br>Daily 11AM – 10PM</p>
-        <div class="mt-4 flex gap-4 text-sm">
-          <a href="https://instagram.com/dareiacoffeexthaifood" target="_blank" rel="noopener" class="hover:text-leaf-light">Instagram</a>
-          <a href="https://facebook.com/dareiacoffeexthaifood" target="_blank" rel="noopener" class="hover:text-leaf-light">Facebook</a>
-          <a href="https://tiktok.com/@dareiacoffeexthaifood" target="_blank" rel="noopener" class="hover:text-leaf-light">TikTok</a>
+      <div class="md:col-span-3">
+        <h4 class="mb-4 text-xs font-bold uppercase tracking-[.25em] text-leaf-light">Find us</h4>
+        <p class="text-sm leading-relaxed text-paper/85">Farlim, Air Itam<br>Penang<br>Daily 11AM – 10PM</p>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider">
+          <a href="https://instagram.com/dareiacoffeexthaifood" target="_blank" rel="noopener" class="rounded-full border border-paper/25 px-3.5 py-1.5 transition hover:bg-paper hover:text-wok">Instagram</a>
+          <a href="https://facebook.com/dareiacoffeexthaifood" target="_blank" rel="noopener" class="rounded-full border border-paper/25 px-3.5 py-1.5 transition hover:bg-paper hover:text-wok">Facebook</a>
+          <a href="https://tiktok.com/@dareiacoffeexthaifood" target="_blank" rel="noopener" class="rounded-full border border-paper/25 px-3.5 py-1.5 transition hover:bg-paper hover:text-wok">TikTok</a>
         </div>
       </div>
     </div>
-    <div class="relative border-t border-paper/10 py-5 text-center text-xs text-paper/40">© {{ new Date().getFullYear() }} Dareia Coffee x Thai Food</div>
+    <div class="relative border-t border-paper/10 py-5">
+      <div class="wrap flex flex-col items-center justify-between gap-1 text-xs text-paper/45 sm:flex-row">
+        <span>© {{ new Date().getFullYear() }} Dareia Coffee x Thai Food</span>
+        <span class="font-thai">ขอบคุณที่มา · see you again</span>
+      </div>
+    </div>
   </footer>
 </template>

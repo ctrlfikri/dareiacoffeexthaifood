@@ -1,23 +1,21 @@
 <template>
-  <div class="grid items-center gap-8 md:grid-cols-2">
+  <div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
     <div>
-      <p class="text-xs uppercase tracking-[.3em] text-leaf">Can't decide?</p>
-      <h2 class="mt-2 font-display text-4xl sm:text-6xl font-semibold leading-none">Spin the <em class="text-chili">wok.</em></h2>
-      <p class="mt-4 max-w-md text-ink/65">Pick a craving, hit spin, and let the kitchen gods choose. Order it or spin again, no judgement.</p>
-      <div class="mt-6 flex flex-wrap gap-2">
-        <button v-for="m in modes" :key="m.key" class="rounded-full border px-4 py-2 text-sm font-semibold transition"
+      <p class="eyebrow"><span class="th">เลือกไม่ถูก</span><i />Can't decide?</p>
+      <h2 class="h-display mt-4">Spin the <em>wok.</em></h2>
+      <p class="lead mt-5">Pick a craving, hit spin, and let the kitchen gods choose. Order it or spin again, no judgement.</p>
+      <div class="mt-7 flex flex-wrap gap-2">
+        <button v-for="m in modes" :key="m.key" class="rounded-full border-[1.5px] px-4 py-2 text-sm font-bold transition"
           :class="mode === m.key ? 'border-chili bg-chili text-white' : 'border-ink/15 hover:border-chili'" @click="mode = m.key">{{ m.label }}</button>
       </div>
-      <button class="btn-primary mt-6" :disabled="spinning" @click="spin">{{ spinning ? 'Spinning…' : result ? 'Spin again' : 'Spin!' }}</button>
+      <button class="btn-primary mt-7" :disabled="spinning" @click="spin">{{ spinning ? 'Spinning…' : result ? 'Spin again' : 'Spin!' }}</button>
     </div>
-    <div class="relative">
-      <div class="rounded-[32px] border-2 border-dashed border-leaf/40 bg-blush/60 p-5">
-        <div class="mb-4 overflow-hidden rounded-2xl bg-ink px-4 py-3 text-center font-display text-xl text-paper" :class="spinning ? 'animate-pulse' : ''">
-          {{ shown?.name || 'Your destiny awaits…' }}
-        </div>
-        <MenuCard v-if="result && !spinning" :item="result" @add="addItem" />
-        <div v-else class="grid aspect-[4/3] place-items-center text-7xl">{{ spinning ? '🥘' : '🎲' }}</div>
+    <div class="pattern rounded-[36px] border-2 border-dashed border-leaf/40 bg-blush/70 p-4 text-leaf sm:p-6">
+      <div class="mb-4 overflow-hidden rounded-2xl bg-ink px-4 py-3.5 text-center font-display text-lg text-paper sm:text-xl" :class="spinning ? 'animate-pulse' : ''">
+        <span class="block truncate">{{ shown?.name || 'Your destiny awaits…' }}</span>
       </div>
+      <MenuCard v-if="result && !spinning" :item="result" class="!text-ink" @add="addItem" />
+      <div v-else class="grid aspect-[4/3] place-items-center text-7xl">{{ spinning ? '🥘' : '🎲' }}</div>
     </div>
   </div>
 </template>

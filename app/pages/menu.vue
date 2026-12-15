@@ -1,173 +1,122 @@
 <template>
-  <main class="pt-20 min-h-screen bg-paper">
-    <!-- Page Hero -->
-    <div class="page-hero">
-      <div class="ornamental-line text-xs mb-4 justify-center max-w-xs mx-auto">
-        <span class="tracking-[0.4em] text-chili/50 text-xs">DAREIA KITCHEN</span>
+  <main class="min-h-screen">
+    <!-- Page hero -->
+    <section class="clip pattern pt-[calc(var(--header-h)+2.5rem)] pb-12 text-center text-leaf sm:pb-16" style="--po:.06">
+      <div class="wrap">
+        <p class="font-thai text-[clamp(3.2rem,14vw,8rem)] font-black leading-none text-chili">เมนู</p>
+        <h1 class="h-display -mt-1 !text-ink">Our <em>Menu</em></h1>
+        <p class="lead mx-auto mt-4 text-center">Authentic Thai · Western comfort · Artisan coffee</p>
+        <div class="lai mx-auto mt-8 w-44 text-leaf/60" />
       </div>
-      <h1 class="section-title text-3xl sm:text-5xl mb-3">Our Menu</h1>
-      <p class="text-ink/50 font-sans text-sm max-w-sm mx-auto">
-        Authentic Thai · Western Comfort · Artisan Coffee
-      </p>
-    </div>
+    </section>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-      <!-- ── Sticky filter bar ────────────────────────── -->
-      <div class="sticky top-16 z-30 bg-paper/95 backdrop-blur py-4 mb-8 -mx-4 px-4 border-b border-chili/20">
-        <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-          <!-- Category Tabs -->
-          <div class="flex flex-wrap gap-2">
-            <button
-              v-for="cat in categories"
-              :key="cat.key"
-              :class="[
-                'px-4 py-1.5 font-sans text-xs tracking-widest uppercase transition-all duration-200',
-                activeCategory === cat.key
-                  ? 'bg-chili text-white font-semibold'
-                  : 'border border-chili/30 text-chili/70 hover:border-chili hover:text-chili',
-              ]"
-              @click="activeCategory = cat.key"
-            >
+    <div class="wrap pb-20">
+      <!-- Sticky filter bar -->
+      <div class="sticky top-[var(--header-h)] z-30 -mx-[1.25rem] mb-8 border-b border-ink/10 bg-paper/92 px-[1.25rem] py-3 backdrop-blur-lg sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-1">
+            <button v-for="cat in categories" :key="cat.key" type="button"
+              class="shrink-0 rounded-full border-[1.5px] px-4 py-2 text-xs font-bold uppercase tracking-wider transition"
+              :class="activeCategory === cat.key ? 'border-chili bg-chili text-white shadow-md' : 'border-ink/15 text-ink/70 hover:border-chili hover:text-chili'"
+              @click="activeCategory = cat.key">
               {{ cat.icon }} {{ cat.label }}
             </button>
           </div>
-
-          <!-- Search + Cart -->
-          <div class="flex items-center gap-3 w-full sm:w-auto">
-            <input
-              v-model="search"
-              type="text"
-              placeholder="Search dishes…"
-              class="thai-input text-sm py-2 flex-1 sm:w-52"
-            />
-            <button
-              class="relative btn-primary py-2 px-4 text-xs flex items-center gap-2 whitespace-nowrap"
-              @click="openCart"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-              </svg>
-              Cart
-              <span v-if="itemCount > 0" class="bg-paper text-chili rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
-                {{ itemCount }}
-              </span>
+          <div class="relative flex items-center gap-2">
+            <svg class="pointer-events-none absolute left-4 h-4 w-4 text-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input v-model="search" type="search" placeholder="Search dishes…" class="thai-input !rounded-full !py-2.5 !pl-10 text-sm lg:w-64" />
+            <button class="btn-primary relative !px-4 !py-2.5 !text-[11px]" @click="openCart">
+              Cart <span v-if="itemCount > 0" class="grid h-5 min-w-5 place-items-center rounded-full bg-paper px-1 text-[11px] text-chili">{{ itemCount }}</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- ── Menu Grid ───────────────────────────────── -->
+      <!-- Grid -->
       <div v-if="filteredItems.length > 0">
-        <!-- Section headings per category when "all" -->
         <template v-if="activeCategory === 'all' && !search">
-          <div v-for="cat in categoriesWithItems" :key="cat.key" class="mb-14">
-            <div class="flex items-center gap-4 mb-6">
-              <span class="text-2xl">{{ cat.icon }}</span>
-              <h2 class="section-title text-xl sm:text-2xl">{{ cat.label }}</h2>
-              <div class="flex-1 h-px bg-chili/20" />
+          <section v-for="cat in categoriesWithItems" :key="cat.key" class="mb-14 sm:mb-16">
+            <div class="mb-6 flex items-end gap-4">
+              <div>
+                <p class="font-thai text-lg font-bold text-chili">{{ cat.th }}</p>
+                <h2 class="font-display text-3xl font-semibold leading-none sm:text-4xl">{{ cat.label }}</h2>
+              </div>
+              <div class="lai mb-2 hidden min-w-0 flex-1 text-leaf/40 sm:block" />
+              <span class="chip mb-1 ml-auto bg-blush text-leaf sm:ml-0">{{ itemsByCategory(cat.key).length }}</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              <MenuCard
-                v-for="item in itemsByCategory(cat.key)"
-                :key="item.id"
-                :item="item"
-                @add="addItem"
-              />
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+              <MenuCard v-for="item in itemsByCategory(cat.key)" :key="item.id" :item="item" @add="addItem" />
             </div>
-          </div>
+          </section>
         </template>
-
-        <!-- Flat grid for filtered/searched view -->
-        <template v-else>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            <MenuCard
-              v-for="item in filteredItems"
-              :key="item.id"
-              :item="item"
-              @add="addItem"
-            />
-          </div>
-        </template>
+        <div v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          <MenuCard v-for="item in filteredItems" :key="item.id" :item="item" @add="addItem" />
+        </div>
       </div>
 
-      <div v-else class="text-center py-20">
-        <div class="text-5xl mb-4">🔍</div>
-        <p class="text-ink/50 font-sans">No items found for "{{ search }}"</p>
-        <button class="btn-outline mt-4 text-xs" @click="search = ''">Clear search</button>
+      <div v-else class="py-24 text-center">
+        <div class="mx-auto grid h-24 w-24 place-items-center rounded-full bg-blush text-4xl">🔍</div>
+        <p class="mt-5 font-display text-2xl">Nothing matches "{{ search }}"</p>
+        <button class="btn-outline mt-5" @click="search = ''">Clear search</button>
       </div>
 
-      <!-- ── Floating Cart CTA ──────────────────────── -->
+      <!-- Set lunch -->
+      <aside class="clip pattern mt-6 rounded-[36px] bg-wok p-7 text-paper sm:p-12" style="--po:.08">
+        <div class="relative grid items-center gap-8 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <p class="eyebrow !text-leaf-light"><span class="th !text-paper">ชุดกลางวัน</span><i />Set lunch promo</p>
+            <h2 class="mt-3 font-display text-4xl font-semibold leading-none sm:text-5xl">Mon–Sun<br><em class="text-leaf-light">12PM – 3PM</em></h2>
+          </div>
+          <div class="lg:col-span-3">
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div v-for="k in kombos" :key="k.n" class="ticket bg-paper px-5 py-5 text-center text-ink">
+                <p class="text-[11px] font-bold uppercase tracking-[.25em] text-leaf">Kombo {{ k.n }}</p>
+                <p class="mt-1 font-display text-3xl font-semibold text-chili">RM{{ k.p }}</p>
+                <p class="mt-1 text-sm text-ink/60">{{ k.d }}</p>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-paper/60">Each combo comes with Syrup Lime Iced or Black Tea Lime Iced (choose one!)</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Floating cart -->
       <Transition name="slide-up">
-        <div
-          v-if="itemCount > 0"
-          class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40"
-        >
-          <button
-            class="flex items-center gap-4 bg-chili border border-chili/50 shadow-[0_8px_40px_rgba(0,0,0,0.6)] px-6 py-3 hover:bg-chili-light transition-colors"
-            @click="openCart"
-          >
-            <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
-            <span class="font-sans font-semibold text-white text-sm">
-              {{ itemCount }} item{{ itemCount !== 1 ? 's' : '' }} &nbsp;·&nbsp;
-              <span class="text-white/80">RM{{ cartTotal.toFixed(2) }}</span>
-            </span>
-            <span class="font-sans text-xs text-white/80 uppercase tracking-widest">View Order →</span>
+        <div v-if="itemCount > 0" class="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4">
+          <button class="flex max-w-full items-center gap-3 rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-paper shadow-[0_20px_50px_-12px_rgba(42,14,16,.7)] transition hover:bg-wok sm:gap-4" @click="openCart">
+            <span class="text-sm font-semibold">{{ itemCount }} item{{ itemCount !== 1 ? 's' : '' }} <span class="text-paper/50">·</span> RM{{ cartTotal.toFixed(2) }}</span>
+            <span class="rounded-full bg-chili px-4 py-2 text-[11px] font-bold uppercase tracking-widest">View order →</span>
           </button>
         </div>
       </Transition>
-
-      <!-- ── Set Lunch Note ────────────────────────── -->
-      <div class="mt-16 bg-primary/30 border border-chili/30 p-6 text-center">
-        <p class="text-chili font-display tracking-widest text-sm mb-1">🌶️ SET LUNCH PROMO</p>
-        <p class="text-ink/70 font-sans text-sm">
-          Mon–Sun &nbsp;|&nbsp; 12PM–3PM &nbsp;|&nbsp;
-          Kombo A (Nasi+Drinks) RM12.90 · Kombo B (Chicken+Drinks) RM18.90 · Kombo C (Pasta+Drinks) RM19.90
-        </p>
-        <p class="text-ink/40 font-sans text-xs mt-2">Each combo comes with Syrup Lime Iced or Black Tea Lime Iced (choose one!)</p>
-      </div>
     </div>
   </main>
 </template>
 
 <script setup>
 const { addItem, itemCount, cartTotal, openCart } = useCart()
-
 const { menuItems, categories } = useMenu()
+const route = useRoute()
 const search = ref('')
-const activeCategory = ref('all')
+const activeCategory = ref(categories.some((c) => c.key === route.query.cat) ? route.query.cat : 'all')
+const kombos = [{ n: 'A', p: '12.90', d: 'Nasi + Drink' }, { n: 'B', p: '18.90', d: 'Chicken + Drink' }, { n: 'C', p: '19.90', d: 'Pasta + Drink' }]
 
 const filteredItems = computed(() => {
   let items = menuItems
-  if (activeCategory.value !== 'all') {
-    items = items.filter((i) => i.category === activeCategory.value)
-  }
+  if (activeCategory.value !== 'all') items = items.filter((i) => i.category === activeCategory.value)
   if (search.value.trim()) {
     const q = search.value.toLowerCase()
     items = items.filter((i) => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q))
   }
   return items
 })
+const categoriesWithItems = computed(() => categories.filter((c) => c.key !== 'all' && menuItems.some((i) => i.category === c.key)))
+const itemsByCategory = (k) => menuItems.filter((i) => i.category === k)
 
-const categoriesWithItems = computed(() =>
-  categories.filter((c) => c.key !== 'all' && menuItems.some((i) => i.category === c.key))
-)
-
-function itemsByCategory(catKey) {
-  return menuItems.filter((i) => i.category === catKey)
-}
+useHead({ title: 'Menu — Dareia Coffee x Thai Food' })
 </script>
 
 <style scoped>
-.slide-up-enter-active, .slide-up-leave-active {
-  transition: all 0.3s ease;
-}
-.slide-up-enter-from, .slide-up-leave-to {
-  opacity: 0;
-  transform: translateX(-50%) translateY(20px);
-}
+.slide-up-enter-active, .slide-up-leave-active { transition: all .3s ease; }
+.slide-up-enter-from, .slide-up-leave-to { opacity: 0; transform: translateY(20px); }
 </style>
